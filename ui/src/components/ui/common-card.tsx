@@ -27,6 +27,7 @@ interface CommonCardProps {
   onEdit?: () => void;
   onDelete?: () => void;
   className?: string;
+  badge?: React.ReactNode;
 }
 
 export function CommonCard({
@@ -36,6 +37,7 @@ export function CommonCard({
   onEdit,
   onDelete,
   className,
+  badge,
 }: CommonCardProps) {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = React.useState(false);
 
@@ -80,8 +82,13 @@ export function CommonCard({
 
   return (
     <Card
-      className={`h-60 flex flex-col rounded-lg bg-background border border-gray-400/30 hover:bg-muted-foreground/5 cursor-pointer ${className}`}
+      className={`h-60 flex flex-col rounded-lg bg-background border border-gray-400/30 hover:bg-muted-foreground/5 cursor-pointer relative ${className}`}
     >
+      {badge && (
+        <div className="absolute top-2 right-2 z-10">
+          {badge}
+        </div>
+      )}
       <div
         onClick={handleCardClick}
         className="flex flex-col flex-grow p-4"
