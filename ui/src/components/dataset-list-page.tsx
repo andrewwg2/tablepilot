@@ -6,6 +6,7 @@ import {
     CardHeader,
 } from "@/components/ui/card";
 import { CommonCard } from "@/components/ui/common-card";
+import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { toast } from "@/hooks/use-toast"; // Import toast
 import { PlusIcon } from "@radix-ui/react-icons";
@@ -132,6 +133,7 @@ function DatasetList() {
                     description: `Dataset: ${dataset.name}`,
                   });
                 }}
+                badge={<Badge variant="secondary">Dataset</Badge>}
               >
                 <p className="line-clamp-4">{dataset.description}</p>
               </CommonCard>

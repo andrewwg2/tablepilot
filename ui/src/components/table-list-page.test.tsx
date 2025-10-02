@@ -130,7 +130,7 @@ describe("TableListPage", () => {
 
     const usersCardDelete = screen.getByText("users table").closest('div[class*="h-60"]');
     if (!usersCardDelete) throw new Error("Users card not found for delete test");
-    await userEvent.click(within(usersCardDelete).getByTitle("Delete"));
+    await userEvent.click(within(usersCardDelete as HTMLElement).getByTitle("Delete"));
 
     // Click the delete button in the confirmation dialog
     await userEvent.click(screen.getByText("Delete")); // This targets the button in the dialog
@@ -184,7 +184,7 @@ describe("TableListPage", () => {
 
     const usersCardEdit = screen.getByText("users table").closest('div[class*="h-60"]');
     if (!usersCardEdit) throw new Error("Users card not found for edit test");
-    await userEvent.click(within(usersCardEdit).getByTitle("Edit"));
+    await userEvent.click(within(usersCardEdit as HTMLElement).getByTitle("Edit"));
 
     expect(mockedGetTableSchema).toHaveBeenCalledWith("abc");
     expect(await screen.findByText("Update Table")).toBeInTheDocument(); // Dialog title is "Update Table"
