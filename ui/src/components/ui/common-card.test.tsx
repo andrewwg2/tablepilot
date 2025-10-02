@@ -1,7 +1,6 @@
 import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { CommonCard } from "./common-card";
-import React from "react";
 import { vi } from "vitest";
 
 // Mock Lucide icons
@@ -152,12 +151,34 @@ describe("CommonCard", () => {
     // We need to find the card first, then the delete button within it to be specific.
     const card2 = screen.getByText("Test Card 2").closest('div[class*="h-60"]'); // Find the card root
     if (!card2) throw new Error("Could not find Test Card 2");
-    fireEvent.click(within(card2).getByTitle("Delete"));
+    fireEvent.click(within(card2 as HTMLElement).getByTitle("Delete"));
 
     await waitFor(() => expect(screen.getByText("Cancel")).toBeVisible());
     fireEvent.click(screen.getByText("Cancel"));
     expect(onClickMock2).not.toHaveBeenCalled();
     unmount2(); // Cleanup the second render
+  });
+
+  test("renders badge when provided", () => {
+    render(
+      <CommonCard
+        name="Test Card"
+        children={<p>Test content</p>}
+        badge={<span data-testid="test-badge">Test Badge</span>}
+      />
+    );
+    expect(screen.getByTestId("test-badge")).toBeInTheDocument();
+    expect(screen.getByText("Test Badge")).toBeInTheDocument();
+  });
+
+  test("does not render badge when not provided", () => {
+    render(
+      <CommonCard
+        name="Test Card"
+        children={<p>Test content</p>}
+      />
+    );
+    expect(screen.queryByTestId("test-badge")).not.toBeInTheDocument();
   });
 
 });
